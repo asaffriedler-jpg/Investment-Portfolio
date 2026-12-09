@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.tsbuildinfo
+next-env.d.ts
+data/draft_pitches/

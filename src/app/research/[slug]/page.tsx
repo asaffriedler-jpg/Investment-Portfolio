@@ -1,0 +1,129 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { AlertTriangle, ArrowLeft, ShieldAlert } from "lucide-react";
+import { AuditLog } from "@/components/AuditLog";
+import { MarkdownRenderer } from "@/components/MarkdownRenderer";
+import { MetricsStrip } from "@/components/MetricsStrip";
+import { TargetMatrix } from "@/components/TargetMatrix";
+import { getAllTheses, getThesisBySlug } from "@/lib/content";
+import { enrichThesis, getMarketData } from "@/lib/market";
+
+export function generateStaticParams() {
+  return getAllTheses().map((doc) => ({ slug: doc.slug }));
+}
+
+export default async function StockMemoPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const thesis = getThesisBySlug(slug);
+  if (!thesis) {
+    notFound();
+  }
+
+  const market = getMarketData();
+  const enriched = enrichThesis(thesis, market);
+  const fm = thesis.frontmatter;
+  const isFlagship = fm.coverageType === "flagship";
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <Link
+          href="/research"
+          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 hover:text-ink dark:hover:text-white"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to Research Universe
+        </Link>
+      </div>
+
+      {/* Institutional Memo Header */}
+      <header className="border-b border-zinc-300 dark:border-zinc-800 pb-6">
+        <div className="flex flex-wrap items-center gap-2.5 mb-3">
+          <span
+            className={`px-2.5 py-0.5 rounded text-[11px] font-mono uppercase tracking-wider border ${
+              isFlagship
+                ? "bg-amber-50 text-amber-900 border-amber-300 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-800"
+                : "bg-sky-50 text-sky-900 border-sky-200 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-800"
+            }`}
+          >
+            {isFlagship ? "Flagship Human-Written Pitch" : "AI-Monitored Coverage"}
+          </span>
+          <span className="px-2.5 py-0.5 rounded text-[11px] font-mono uppercase tracking-wider bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700">
+            {fm.rating} · {fm.conviction} Conviction
+          </span>
+          {fm.instrument && (
+            <span className="px-2.5 py-0.5 rounded text-[11px] font-mono bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+              {fm.instrument}
+            </span>
+          )}
+          {fm.horizon && (
+            <span className="px-2.5 py-0.5 rounded text-[11px] font-mono text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+              Horizon: {fm.horizon}
+            </span>
+          )}
+          <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+            {fm.supplyChainTier ? `${fm.supplyChainTier} · ` : ""}
+            {fm.sector} · Last Audit: {fm.lastAuditDate}
+          </span>
+        </div>
+
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-ink dark:text-white">
+          {fm.ticker}: {fm.company}
+        </h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300 max-w-4xl">
+          {fm.summary}
+        </p>
+      </header>
+
+      {/* Live Price & Valuation Metrics */}
+      <MetricsStrip item={enriched} />
+
+      {/* Bull / Base / Bear Matrix */}
+      <TargetMatrix item={enriched} />
+
+      {/* Core Thesis Body */}
+      <article className="rounded border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-slatepanel p-5 sm:p-8">
+        <MarkdownRenderer content={thesis.content} />
+      </article>
+
+      {/* Key Risks & Kill-Switches */}
+      {(fm.keyRisks.length > 0 || fm.killSwitches.length > 0) && (
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="rounded border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-slatepanel p-5">
+            <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-2.5 mb-3">
+              <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+              <h2 className="text-[11px] font-mono uppercase tracking-widest text-zinc-600 dark:text-zinc-300">
+                Key Fundamental Risks
+              </h2>
+            </div>
+            <ul className="space-y-2 text-sm text-zinc-700 dark:text-zinc-300 list-disc pl-4">
+              {fm.keyRisks.map((risk, idx) => (
+                <li key={idx}>{risk}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded border border-rose-300 dark:border-rose-900 bg-rose-50/30 dark:bg-rose-950/15 p-5">
+            <div className="flex items-center gap-2 border-b border-rose-200 dark:border-rose-900/70 pb-2.5 mb-3">
+              <ShieldAlert className="h-4 w-4 text-rose-700 dark:text-rose-400" />
+              <h2 className="text-[11px] font-mono uppercase tracking-widest text-rose-800 dark:text-rose-300">
+                Thesis Kill-Switches (Exit Triggers)
+              </h2>
+            </div>
+            <ul className="space-y-2 text-sm text-zinc-800 dark:text-zinc-200 list-disc pl-4">
+              {fm.killSwitches.map((ks, idx) => (
+                <li key={idx}>{ks}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {/* Chronological Thesis Audit Log */}
+      <AuditLog entries={fm.auditLog} />
+    </div>
+  );
+}

@@ -1,0 +1,51 @@
+{
+  "updatedAt": "2026-12-09T09:05:00Z",
+  "source": "web-search-snapshot (run scripts/update_prices.py for live yfinance refresh)",
+  "tickers": {
+    "LRCX": {
+      "ticker": "LRCX",
+      "name": "Lam Research Corporation",
+      "currency": "USD",
+      "price": 188.97,
+      "previousClose": null,
+      "dayChangePct": null,
+      "marketCap": 236500000000,
+      "peTrailing": 29.0,
+      "peForward": null,
+      "evToEbitda": null,
+      "fiftyTwoWeekHigh": 438.50,
+      "fiftyTwoWeekLow": 153.60,
+      "history1Y": []
+    },
+    "ONDS": {
+      "ticker": "ONDS",
+      "name": "Ondas Inc.",
+      "currency": "USD",
+      "price": 3.93,
+      "previousClose": null,
+      "dayChangePct": null,
+      "marketCap": 2450000000,
+      "peTrailing": null,
+      "peForward": null,
+      "evToEbitda": null,
+      "fiftyTwoWeekHigh": 15.28,
+      "fiftyTwoWeekLow": 3.48,
+      "history1Y": []
+    },
+    "POWL": {
+      "ticker": "POWL",
+      "name": "Powell Industries, Inc.",
+      "currency": "USD",
+      "price": 162.36,
+      "previousClose": null,
+      "dayChangePct": null,
+      "marketCap": 5930000000,
+      "peTrailing": null,
+      "peForward": null,
+      "evToEbitda": null,
+      "fiftyTwoWeekHigh": 328.00,
+      "fiftyTwoWeekLow": 103.67,
+      "history1Y": []
+    }
+  }
+}
