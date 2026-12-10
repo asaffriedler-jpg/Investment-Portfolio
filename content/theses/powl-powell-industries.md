@@ -27,6 +27,16 @@ killSwitches:
   - "Two consecutive quarters of book-to-bill falling materially below 0.85x."
   - "Unrecovered gross margin compression below 22%."
   - "Major fixed-price project write-downs impairing backlog quality."
+optionPayoff:
+  strategyType: "collar"
+  strategyLabel: "Collared Equity (Long $140P / Short $225C)"
+  comparisonLabel: "Uncollared Stock ($158.00 Entry)"
+  entryPrice: 158.00
+  putStrike: 140.00
+  callStrike: 225.00
+  bearPrice: 120.00
+  basePrice: 225.00
+  bullPrice: 294.50
 auditLog:
   - date: "2026-12-09"
     decision: "Initial Flagship Publication"
@@ -38,7 +48,7 @@ auditLog:
 
 Powell Industries (`POWL`) offers direct, high-margin exposure to the physical power bottlenecks governing grid modernization and AI data center construction. While public markets disproportionately focus on downstream semiconductor designers and hyperscalers, physical compute capacity cannot come online without custom-engineered medium- and high-voltage switchgear, power control rooms (PCRs), and utility substations—where lead times and multi-year interconnection queues remain structurally extended.
 
-At the **$158.00** pitch price, Powell trades at a discount (~12x forward earnings) to broader electrical infrastructure peers despite a **zero-debt, net-cash fortress balance sheet** and **>$1.3 billion in multi-quarter contracted backlog**. Applying a **17.0x** forward P/E multiple to **$13.25** normalized EPS yields a **$225.00 Base-Case Price Target (+42.4%)**. Structuring the position with a **June 2027 $140 Put / Short $225 Call equity collar** captures full upside to our Base PT while bounding maximum downside risk to **-11.4%**.
+At the **$158.00** pitch price, Powell trades at a discount (~12x forward earnings) to broader electrical infrastructure peers despite a **zero-debt, net-cash fortress balance sheet** and **>$1.3 billion in multi-quarter contracted backlog**. Applying a **17.0x** forward P/E multiple to **$13.25** normalized EPS yields a **$225.00 Base-Case Price Target (+42.4%)**, structured with a **June 2027 $140/$225 equity collar** (see payoff chart above).
 
 ---
 
@@ -50,8 +60,8 @@ Engineered electrical equipment cannot be scaled overnight due to specialized en
 ### 2. Fixed-Price Percentage-of-Completion Discipline Drives Operating Leverage
 Powell executes major contracts on fixed-price terms accounted for via percentage-of-completion. When project pricing, procurement, and Houston factory utilization align, incremental volume flows over fixed manufacturing overhead at highly accretive margins—lifting gross and operating margins well above historical mid-cycle levels.
 
-### 3. Fortress Balance Sheet & Asymmetric Collar Structure
-Operating debt-free with substantial cash reserves eliminates refinancing risk and self-funds Houston manufacturing expansions. Pairing common equity at $158.00 with a **June 2027 $140.00 Put / $225.00 Call collar** aligns the payoff distribution directly with fundamental value: **+42.4% max gain** at the $225 Base PT versus **-11.4% floored downside**.
+### 3. Fortress Balance Sheet & Self-Funded Capacity Expansion
+Operating debt-free with substantial cash reserves eliminates refinancing risk and self-funds Houston manufacturing expansions through industrial cycles. Pairing common equity with the **June 2027 $140 / $225 collar** defines tail risk while preserving full Base-Case upside (illustrated in the Scenario Payoff Chart above).
 
 ---
 

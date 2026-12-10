@@ -21,8 +21,8 @@ export function formatMarketCap(value: number | null | undefined): string {
 }
 
 export function formatMultiple(value: number | null | undefined): string {
-  if (value === null || value === undefined || Number.isNaN(value)) {
-    return "—";
+  if (value === null || value === undefined || Number.isNaN(value) || value <= 0) {
+    return "N/M";
   }
   return `${value.toFixed(1)}x`;
 }

@@ -20,6 +20,7 @@ import yfinance as yf
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 THESES_DIR = REPO_ROOT / "content" / "theses"
+DRAFTS_DIR = REPO_ROOT / "data" / "draft_pitches"
 MARKET_DATA_PATH = REPO_ROOT / "data" / "market_data.json"
 
 
@@ -49,19 +50,20 @@ def _clean_int(value: Any) -> int | None:
 
 def extract_tracked_tickers() -> list[str]:
     tickers: set[str] = set()
-    if not THESES_DIR.exists():
-        return []
-    for md_file in sorted(THESES_DIR.glob("*.md")):
-        raw = md_file.read_text(encoding="utf-8")
-        if not raw.startswith("---"):
+    for folder in (THESES_DIR, DRAFTS_DIR):
+        if not folder.exists():
             continue
-        parts = raw.split("---", 2)
-        if len(parts) < 3:
-            continue
-        frontmatter = yaml.safe_load(parts[1]) or {}
-        ticker = str(frontmatter.get("ticker", "")).strip().upper()
-        if ticker:
-            tickers.add(ticker)
+        for md_file in sorted(folder.glob("*.md")):
+            raw = md_file.read_text(encoding="utf-8")
+            if not raw.startswith("---"):
+                continue
+            parts = raw.split("---", 2)
+            if len(parts) < 3:
+                continue
+            frontmatter = yaml.safe_load(parts[1]) or {}
+            ticker = str(frontmatter.get("ticker", "")).strip().upper()
+            if ticker:
+                tickers.add(ticker)
     return sorted(tickers)
 
 

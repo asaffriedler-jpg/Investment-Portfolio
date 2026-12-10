@@ -5,6 +5,7 @@ import matter from "gray-matter";
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const THESES_DIR = path.join(CONTENT_DIR, "theses");
 const RESOURCES_DIR = path.join(CONTENT_DIR, "resources");
+const DRAFTS_DIR = path.join(process.cwd(), "data", "draft_pitches");
 
 export type CoverageType = "flagship" | "automated";
 
@@ -13,6 +14,22 @@ export interface AuditLogEntry {
   decision: string;
   note: string;
   author: string;
+}
+
+export interface OptionPayoffConfig {
+  strategyType: "collar" | "put_bwb";
+  strategyLabel: string;
+  comparisonLabel: string;
+  entryPrice: number;
+  putStrike?: number;
+  callStrike?: number;
+  upperPutStrike?: number;
+  middlePutStrike?: number;
+  lowerPutStrike?: number;
+  estimatedDebit?: number;
+  bearPrice: number;
+  basePrice: number;
+  bullPrice: number;
 }
 
 export interface ThesisFrontmatter {
@@ -38,6 +55,7 @@ export interface ThesisFrontmatter {
   summary: string;
   keyRisks: string[];
   killSwitches: string[];
+  optionPayoff?: OptionPayoffConfig;
   auditLog: AuditLogEntry[];
 }
 
@@ -111,6 +129,66 @@ export function getPageDocument(filename: string): PageDocument {
   };
 }
 
+function normalizeOptionPayoff(raw: unknown): OptionPayoffConfig | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const r = raw as Record<string, unknown>;
+  const strategyType = r.strategyType === "collar" ? "collar" : r.strategyType === "put_bwb" ? "put_bwb" : null;
+  if (!strategyType) return undefined;
+  return {
+    strategyType,
+    strategyLabel: String(r.strategyLabel ?? "Option Strategy"),
+    comparisonLabel: String(r.comparisonLabel ?? "Unhedged Position"),
+    entryPrice: Number(r.entryPrice ?? 0),
+    putStrike: r.putStrike !== undefined ? Number(r.putStrike) : undefined,
+    callStrike: r.callStrike !== undefined ? Number(r.callStrike) : undefined,
+    upperPutStrike: r.upperPutStrike !== undefined ? Number(r.upperPutStrike) : undefined,
+    middlePutStrike: r.middlePutStrike !== undefined ? Number(r.middlePutStrike) : undefined,
+    lowerPutStrike: r.lowerPutStrike !== undefined ? Number(r.lowerPutStrike) : undefined,
+    estimatedDebit: r.estimatedDebit !== undefined ? Number(r.estimatedDebit) : undefined,
+    bearPrice: Number(r.bearPrice ?? 0),
+    basePrice: Number(r.basePrice ?? 0),
+    bullPrice: Number(r.bullPrice ?? 0),
+  };
+}
+
+function parseThesisFile(fullPath: string, slug: string): ThesisDocument {
+  const raw = fs.readFileSync(fullPath, "utf8");
+  const { data, content } = matter(raw);
+
+  const frontmatter: ThesisFrontmatter = {
+    ticker: String(data.ticker ?? slug.toUpperCase()),
+    company: String(data.company ?? slug),
+    sector: String(data.sector ?? "Equities"),
+    supplyChainTier: data.supplyChainTier ? String(data.supplyChainTier) : undefined,
+    coverageType: data.coverageType === "flagship" ? "flagship" : "automated",
+    rating: String(data.rating ?? "Watchlist"),
+    instrument: data.instrument ? String(data.instrument) : undefined,
+    horizon: data.horizon ? String(data.horizon) : undefined,
+    conviction: String(data.conviction ?? "Monitoring"),
+    entryPrice: Number(data.entryPrice ?? 0),
+    entryDate: normalizeDate(data.entryDate),
+    baseTarget: Number(data.baseTarget ?? 0),
+    bullTarget: Number(data.bullTarget ?? 0),
+    bearTarget: Number(data.bearTarget ?? 0),
+    bullCaseSummary: String(data.bullCaseSummary ?? ""),
+    baseCaseSummary: String(data.baseCaseSummary ?? ""),
+    bearCaseSummary: String(data.bearCaseSummary ?? ""),
+    lastAuditDate: normalizeDate(data.lastAuditDate),
+    status: String(data.status ?? "Active Coverage"),
+    summary: String(data.summary ?? ""),
+    keyRisks: Array.isArray(data.keyRisks) ? data.keyRisks.map(String) : [],
+    killSwitches: Array.isArray(data.killSwitches) ? data.killSwitches.map(String) : [],
+    optionPayoff: normalizeOptionPayoff(data.optionPayoff),
+    auditLog: normalizeAuditLog(data.auditLog),
+  };
+
+  return {
+    slug,
+    frontmatter,
+    content,
+  };
+}
+
 export function getAllTheses(): ThesisDocument[] {
   if (!fs.existsSync(THESES_DIR)) return [];
   const files = fs
@@ -120,40 +198,7 @@ export function getAllTheses(): ThesisDocument[] {
 
   const docs = files.map((file) => {
     const slug = file.replace(/\.md$/, "");
-    const raw = fs.readFileSync(path.join(THESES_DIR, file), "utf8");
-    const { data, content } = matter(raw);
-
-    const frontmatter: ThesisFrontmatter = {
-      ticker: String(data.ticker ?? slug.toUpperCase()),
-      company: String(data.company ?? slug),
-      sector: String(data.sector ?? "Equities"),
-      supplyChainTier: data.supplyChainTier ? String(data.supplyChainTier) : undefined,
-      coverageType: data.coverageType === "flagship" ? "flagship" : "automated",
-      rating: String(data.rating ?? "Watchlist"),
-      instrument: data.instrument ? String(data.instrument) : undefined,
-      horizon: data.horizon ? String(data.horizon) : undefined,
-      conviction: String(data.conviction ?? "Monitoring"),
-      entryPrice: Number(data.entryPrice ?? 0),
-      entryDate: normalizeDate(data.entryDate),
-      baseTarget: Number(data.baseTarget ?? 0),
-      bullTarget: Number(data.bullTarget ?? 0),
-      bearTarget: Number(data.bearTarget ?? 0),
-      bullCaseSummary: String(data.bullCaseSummary ?? ""),
-      baseCaseSummary: String(data.baseCaseSummary ?? ""),
-      bearCaseSummary: String(data.bearCaseSummary ?? ""),
-      lastAuditDate: normalizeDate(data.lastAuditDate),
-      status: String(data.status ?? "Active Coverage"),
-      summary: String(data.summary ?? ""),
-      keyRisks: Array.isArray(data.keyRisks) ? data.keyRisks.map(String) : [],
-      killSwitches: Array.isArray(data.killSwitches) ? data.killSwitches.map(String) : [],
-      auditLog: normalizeAuditLog(data.auditLog),
-    };
-
-    return {
-      slug,
-      frontmatter,
-      content,
-    };
+    return parseThesisFile(path.join(THESES_DIR, file), slug);
   });
 
   // Sort flagship pitches first, then by ticker
@@ -168,6 +213,23 @@ export function getAllTheses(): ThesisDocument[] {
 export function getThesisBySlug(slug: string): ThesisDocument | null {
   const all = getAllTheses();
   return all.find((item) => item.slug === slug) ?? null;
+}
+
+export function getAllDrafts(): ThesisDocument[] {
+  if (!fs.existsSync(DRAFTS_DIR)) return [];
+  return fs
+    .readdirSync(DRAFTS_DIR)
+    .filter((file) => file.endsWith(".md"))
+    .sort()
+    .map((file) => {
+      const slug = file.replace(/\.md$/, "");
+      return parseThesisFile(path.join(DRAFTS_DIR, file), slug);
+    });
+}
+
+export function getDraftBySlug(slug: string): ThesisDocument | null {
+  const all = getAllDrafts();
+  return all.find((item) => item.slug.toLowerCase() === slug.toLowerCase()) ?? null;
 }
 
 export function getAllResources(): ResourceDocument[] {
