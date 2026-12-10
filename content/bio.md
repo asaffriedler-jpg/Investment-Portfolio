@@ -1,7 +1,7 @@
 ---
 title: "About Me & Background"
-subtitle: "B.S. Management & Master's of Finance Candidate at Tulane University (GPA 3.78/4.00) | Men's Tennis Captain | IDF Veteran"
-updatedAt: "2026-12-09"
+subtitle: "B.S.M. Finance Major & Incoming Master of Finance Candidate (2028) at Tulane University (GPA 3.78/4.00) | Men's Tennis Captain | IDF Veteran"
+updatedAt: "2026-12-10"
 links:
   linkedin: "https://www.linkedin.com/in/asaf-friedler"
   resume: "/resume.pdf"
@@ -17,9 +17,11 @@ toolkit:
 
 ## Executive Profile
 
-I am a senior student-athlete at **Tulane University, A. B. Freeman School of Business**, pursuing a **B.S. in Management (May 2027)** and **Master's of Finance (May 2028)** (`3.78/4.00` GPA), where I serve as **captain of the NCAA Division I Men's Tennis team** for the second consecutive year. Before coming to the United States, I served nearly three years in the **Israel Defense Forces (IDF)** while competing internationally on the Futures tennis circuit across more than 40 countries.
+I am a senior student-athlete at **Tulane University, A. B. Freeman School of Business**, pursuing a **B.S.M. (Bachelor of Science in Management) as a Finance major (May 2027)** and going on to pursue a **Master of Finance (graduating May 2028)** (`3.78/4.00` GPA), where I serve as **captain of the NCAA Division I Men's Tennis team** for the second consecutive year. Before coming to the United States, I served nearly three years in the **Israel Defense Forces (IDF)** while competing internationally on the Futures tennis circuit across more than 40 countries.
 
-These experiences instilled accountability, calm decision-making under pressure, and comfort operating where margins for error are razor-thin.
+Those years taught me how to stay grounded under pressure, take ownership when things get tough, and show up reliably for the people counting on me—whether on the court, on a team, or in everyday life.
+
+Outside of athletics and coursework, I've developed a growing passion for financial markets and capital allocation. What began with managing my own personal equity portfolio has evolved into a deep interest in **asset management and alternative investments**—including hedge funds, private credit, and fundamental research where independent thinking and discipline matter most.
 
 ---
 
@@ -40,7 +42,7 @@ These experiences instilled accountability, calm decision-making under pressure,
 
 ## Education & Relevant Coursework
 
-* **Tulane University, A. B. Freeman School of Business** — *Master's of Finance (May 2028)* & *B.S. in Management, Major: Finance (May 2027)* · **GPA: 3.78/4.00**
+* **Tulane University, A. B. Freeman School of Business** — *B.S.M. in Management, Finance Major (Expected May 2027)* & *Incoming Master of Finance (Expected May 2028)* · **GPA: 3.78/4.00**
   * *Coursework:* Intermediate Accounting, Advanced Financial Management, Investments in Equities, Business Data Exploration & Visualization, Hedge Funds, Financial Modeling.
   * *Honors:* Dean's List (3 Semesters), Athletic Scholarship.
 * **University of San Francisco** — *B.S., Business Administration, Finance* (Aug 2023 – May 2024)
