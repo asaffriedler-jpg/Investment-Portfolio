@@ -21,19 +21,7 @@ I am a senior student-athlete at **Tulane University's A. B. Freeman School of B
 
 Before coming to the United States, I served nearly three years in the **Israel Defense Forces (IDF)** while simultaneously sustaining an international competitive tennis career on the Futures circuit—traveling across more than 40 countries and proudly representing Israel. Balancing military responsibilities with high-level athletic training and international travel taught me how to stay grounded under pressure, take ownership when things get tough, and show up reliably for the people counting on me.
 
-What started as managing my own equity portfolio has grown into a deep commitment to **asset management, hedge funds, private credit, and alternative investments**. I enjoy connecting physical supply-chain realities to financial statements—and testing every conviction through rigorous valuation and capital-structure design.
-
----
-
-## Transferable Traits Built Outside the Classroom
-
-| Trait | Where It Was Forged | How It Shapes My Investing |
-| :--- | :--- | :--- |
-| **Discipline & Consistency** | Balancing 30+ weekly hours of NCAA Division I tennis training and travel with a full-time Finance curriculum (`3.78` GPA, 5x Dean's List). | Daily habit of primary-source reading (10-Ks, transcripts, credit filings) and keeping a documented Thesis Audit Log instead of chasing headlines. |
-| **Decision-Making Under Pressure** | Nearly 3 years of IDF service alongside international Futures competition where margins for error are razor-thin. | Calm execution during market volatility—relying on pre-committed thesis-invalidation triggers rather than reacting emotionally to price swings. |
-| **Accountability & Leadership** | Two-time captain of Tulane Men's Tennis, **Squad Excellence in Military Training Award** (IDF), and **Dante Benedetti Award** (USF). | Owning every assumption transparently—clearly separating reference prices, point-in-time reviews, and model limitations. |
-| **Resilience & Adaptability** | Transitioning from IDF service and international competition to Division I athletics at USF and Tulane, plus selection for the **Deloitte Student-Athlete Leadership Experience (SALE)**. | Adapting capital structures across cycles—using equity collars, defined-risk put spreads, and credit analysis when simple directional bets aren't asymmetric. |
-| **Independent Thinking** | Early-stage diligence with **Gulf South Angels**, personal portfolio underwriting, and building cross-sector models (`Materials → Energy → TMT`). | Looking upstream for physical supply bottlenecks or credit mismatches before consensus estimates fully reflect them. |
+What started as managing my own equity portfolio has grown into a deep commitment to **asset management, hedge funds, private credit, and alternative investments**. Competing on the Futures circuit across 40+ countries, leading as a two-time team captain while balancing 30+ weekly hours of Division I tennis with a `3.78` GPA, and evaluating early-stage companies with **Gulf South Angels** taught me discipline, resilience, and how to think independently—qualities I bring directly into my research, valuation work, and risk management.
 
 ---
 
