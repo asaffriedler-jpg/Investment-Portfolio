@@ -18,61 +18,63 @@ baseCaseSummary: "Advanced memory/logic spending stays healthy, equipment intens
 bearCaseSummary: "Semiconductor capex slows, orders delay, and export restrictions compress FY28 EPS to $10.40 while multiple contracts to 18x fwd P/E."
 lastAuditDate: "2026-12-09"
 status: "Thesis Maintained"
-summary: "Etch and deposition chokepoint in HBM, advanced DRAM, and leading-edge logic where rising manufacturing complexity drives wafer-equipment intensity and operating leverage."
+summary: "Etch and deposition leader benefiting from rising semiconductor complexity in HBM, advanced DRAM, and leading-edge logic—converting wafer-equipment intensity into strong operating leverage."
 keyRisks:
   - "China concentration: China accounted for approximately 35% of September-quarter revenue, creating ongoing export-restriction and regulatory exposure."
   - "Semiconductor cyclicality: Memory and logic customers can curtail CapEx rapidly if pricing softens or industry capacity overshoots."
-  - "Valuation sensitivity: At $13.50 EPS and an 18x compressed multiple, the stock sits near $243 (+21.5% above the $200.00 pitch price)."
+  - "Valuation sensitivity: At $13.50 EPS and an 18x compressed multiple, the stock sits near $243 (+21.5% above the $200.00 pitch basis)."
 killSwitches:
-  - "Sustained downward FY2027–FY2028 earnings revisions across memory/logic WFE."
+  - "Sustained downward FY2027–FY2028 earnings revisions across memory/logic wafer fabrication equipment."
   - "Weakening advanced-node / HBM etch and deposition equipment intensity."
   - "Structural operating margin deterioration below mid-30% levels."
 auditLog:
   - date: "2026-12-09"
-    decision: "Thesis Maintained"
-    note: "Portfolio ledger mark-to-market updated ($188.97 current vs $200.00 pitch price, -5.5% P/L). No change to FY28 fundamental model ($13.50 EPS / $297 Base PT) pending December-quarter earnings."
+    decision: "Thesis Maintained (Point-in-Time Review)"
+    note: "As of the Dec 9, 2026 snapshot, shares traded at $188.97 (-5.5% vs $200.00 revised pitch basis). Current live P/L updates dynamically in the Market Snapshot above. No change to FY28 fundamental model ($13.50 EPS / $297 Base PT) pending December-quarter earnings."
     author: "Asaf Friedler"
   - date: "2026-10-30"
     decision: "Position Initiated"
-    note: "Initiated Flagship LONG at $200.00 reference price with $297.00 Base PT (+48.5% at pitch) and $289.68 probability-weighted target."
+    note: "Initiated Flagship LONG coverage (original Oct 30 draft snapshot cited $239.11; subsequently standardized to $200.00 entry basis for portfolio tracking) with $297.00 Base PT and $289.68 probability-weighted target."
     author: "Asaf Friedler"
 ---
 
-## Investment Summary
+## Investment Thesis
 
-Lam Research (`LRCX`) presents a high-conviction long opportunity as rising semiconductor manufacturing complexity drives structural demand for advanced etch and deposition equipment. While public markets recognize the broader AI infrastructure cycle, consensus continues to underestimate Lam's ability to outgrow wafer fabrication equipment (WFE) spending and convert incremental revenue into operating leverage as advanced DRAM, high-bandwidth memory (HBM), and leading-edge logic scale.
+Lam Research (`LRCX`) presents a high-conviction long opportunity as rising semiconductor manufacturing complexity drives structural demand for advanced etch and deposition equipment. While public markets recognize the broader AI infrastructure cycle, consensus continues to underestimate Lam's ability to outgrow overall wafer fabrication equipment (WFE) spending and convert incremental revenue into operating leverage as advanced DRAM, high-bandwidth memory (HBM), and leading-edge logic scale.
 
-In the September 2026 quarter, revenue surged ~54% YoY to **$8.22 billion** (Systems **$5.73B**; Customer Support Business Group & Other **$2.49B**), while GAAP operating margins expanded from **34.4% to 40.0%**. Applying a **22x** forward P/E multiple to our **FY2028 normalized EPS estimate of $13.50** (+11.1% above the $12.15 consensus snapshot) yields a **$297.00 Base-Case Price Target** (+48.5% from the October 30, 2026 pitch price of $200.00).
+## Industry Overview & Supply-Chain Context
 
----
+Within the **Materials → Energy → TMT** framework, Lam Research occupies an essential **Tier 3 semiconductor equipment bottleneck**. As chipmakers transition to 3D DRAM, stacked HBM dies, and gate-all-around (GAA) logic architectures, each wafer requires significantly more atomic-level etch and deposition steps. That physical complexity raises Lam's revenue per wafer even if total wafer starts grow modestly.
 
-## Core Investment Thesis
+## Financial Analysis
 
-### 1. Semiconductor Complexity Raises Equipment Intensity per Wafer
-AI infrastructure investment is accelerating demand for HBM, advanced DRAM, and leading-edge logic. Because 3D architectures and tighter geometries require more etch and deposition steps per wafer, Lam benefits from both capacity additions and rising equipment intensity—allowing it to outgrow headline WFE spending even if overall industry unit growth moderates.
+In the September 2026 quarter, Lam's financial results demonstrated significant operating leverage:
+- **Revenue:** Surged ~54% YoY to **$8.22 billion** (Systems **$5.73 billion**; Customer Support Business Group & Other **$2.49 billion**).
+- **Margins:** GAAP operating margins expanded **560 bps YoY**, rising from **34.4% to 40.0%**.
+- **Earnings Momentum:** Consensus FY2028 normalized EPS rose 19.6% over roughly 90 days (from **$10.16 to $12.15**), yet our **$13.50** normalized assumption reflects further upside from advanced memory mix and fixed-cost absorption.
 
-### 2. Earnings Expectations Underestimate Operating Leverage
-September-quarter GAAP operating margins jumped 560 bps YoY to **40.0%**. Consensus FY2028 normalized EPS rose 19.6% over roughly 90 days (from **$10.16 to $12.15**), yet our **$13.50** normalized assumption reflects further upside from advanced memory mix and fixed-cost absorption.
+## Valuation Methodology
 
-### 3. Relative Valuation Offers Upside Without Aggressive Multiple Expansion
-At the October 30, 2026 pitch snapshot, Lam traded at **19.49x** forward earnings—a discount to **Applied Materials (20.66x)** and **KLA (22.17x)** despite superior operating momentum. Re-rating to **22x** captures earnings outperformance with disciplined multiple assumptions.
+Our **$297.00 Base-Case Price Target** applies a **22.0x** forward P/E multiple to our **FY2028 normalized EPS estimate of $13.50** (+11.1% above the `$12.15` consensus snapshot). At the October 30 reference snapshot, Lam traded at **19.49x** forward earnings—a discount to **Applied Materials (20.66x)** and **KLA (22.17x)** despite superior earnings momentum.
 
----
+*(Verification note: The original October 30 memo cited a `$239.11` reference price and `+23.4%` upside; portfolio tracking was subsequently anchored to a `$200.00` pitch basis, implying `+48.5%` to `$297.00` from entry.)*
 
-## Catalysts (6–12 Months)
+## Bull, Base & Bear Scenarios
+
+| Scenario | Weight | FY2028 EPS | Forward P/E | Price Target | Return from $200.00 Basis |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Bear** | 25% | $10.40 | 18.0x | $187.20 | -6.4% |
+| **Base** | 50% | $13.50 | 22.0x | $297.00 | +48.5% |
+| **Bull** | 25% | $15.10 | 25.0x | $377.50 | +88.8% |
+| **Probability-Weighted** | — | — | — | **$289.68** | **+44.8%** |
+
+## Catalysts
 
 1. **December-Quarter Execution:** Guidance of **$8.6 billion** revenue and **$2.33** non-GAAP EPS provides near-term validation of margin durability.
 2. **2027 Memory & Logic CapEx Commitments:** Stronger capital budgets from leading DRAM/HBM and foundry customers.
 3. **Continued Positive EPS Revisions:** Further upward revisions to FY2027–FY2028 Street estimates.
 4. **Etch & Deposition Share Gains:** Evidence of rising equipment content across next-generation HBM and gate-all-around (GAA) nodes.
 
----
+## Position Sizing & Portfolio Implications
 
-## Valuation Matrix (FY2028 Normalized EPS)
-
-| Scenario | Weight | FY2028 EPS | Forward P/E | Price Target | Return from $200.00 Pitch |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Bear** | 25% | $10.40 | 18.0x | $187.20 | -6.4% |
-| **Base** | 50% | $13.50 | 22.0x | $297.00 | +48.5% |
-| **Bull** | 25% | $15.10 | 25.0x | $377.50 | +88.8% |
-| **Probability-Weighted** | — | — | — | **$289.68** | **+44.8%** |
+`LRCX` provides core **Tier 3 semiconductor hardware** upside in an equal-weighted portfolio (`25%` illustrative position weight). Because semiconductor CapEx remains cyclical and exposed to China export rules (~35% of Sep-Q revenue), pairing `LRCX` with hedged downstream exposure (`ORCL` Put Butterfly) balances aggregate AI infrastructure beta.

@@ -18,6 +18,15 @@ export function StockMemoView({
   const fm = thesis.frontmatter;
   const isFlagship = fm.coverageType === "flagship";
 
+  const quickNav = [
+    { href: "#snapshot", label: "Market Snapshot" },
+    { href: "#scenarios", label: "Bull / Base / Bear" },
+    ...(fm.optionPayoff ? [{ href: "#payoff", label: "Payoff Graph" }] : []),
+    { href: "#memo", label: "Full Research Memo" },
+    { href: "#risks", label: "Risks & Kill-Switches" },
+    { href: "#audit", label: "Audit History" },
+  ];
+
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -28,16 +37,22 @@ export function StockMemoView({
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Research Universe
         </Link>
 
-        {isDraft && (
-          <span className="px-2.5 py-1 rounded text-[11px] font-mono uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-400 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-700">
-            Staged Draft Preview — Not Published on Live Portfolio
-          </span>
-        )}
+        <span
+          className={`px-2.5 py-1 rounded text-[11px] font-mono uppercase tracking-wider border ${
+            isDraft
+              ? "bg-amber-100 text-amber-900 border-amber-400 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-700"
+              : "bg-emerald-50 text-emerald-900 border-emerald-300 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-800"
+          }`}
+        >
+          {isDraft
+            ? "Staged Draft Preview — Not Published"
+            : "Active Position — Open Coverage"}
+        </span>
       </div>
 
       {/* Institutional Memo Header */}
       <header className="border-b border-zinc-300 dark:border-zinc-800 pb-6">
-        <div className="flex flex-wrap items-center gap-2.5 mb-3">
+        <div className="flex flex-wrap items-center gap-2 mb-3">
           <span
             className={`px-2.5 py-0.5 rounded text-[11px] font-mono uppercase tracking-wider border ${
               isFlagship
@@ -72,27 +87,55 @@ export function StockMemoView({
         <p className="mt-3 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300 max-w-4xl">
           {fm.summary}
         </p>
+
+        {/* Quick Section Navigation */}
+        <nav
+          aria-label="Memo sections"
+          className="mt-5 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 flex items-center gap-4 overflow-x-auto text-[11px] font-mono uppercase tracking-wider"
+        >
+          {quickNav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap text-zinc-600 dark:text-zinc-400 hover:text-ink dark:hover:text-white transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
       </header>
 
       {/* Live Price & Valuation Metrics */}
-      <MetricsStrip item={enriched} />
+      <div id="snapshot" className="scroll-mt-28">
+        <MetricsStrip item={enriched} />
+      </div>
 
       {/* Bull / Base / Bear Matrix */}
-      <TargetMatrix item={enriched} />
+      <div id="scenarios" className="scroll-mt-28">
+        <TargetMatrix item={enriched} />
+      </div>
 
       {/* Option Strategy vs. Share Price Payoff Comparison */}
       {fm.optionPayoff && (
-        <PayoffChart config={fm.optionPayoff} currentPrice={enriched.currentPrice} />
+        <div id="payoff" className="scroll-mt-28">
+          <PayoffChart config={fm.optionPayoff} currentPrice={enriched.currentPrice} />
+        </div>
       )}
 
       {/* Core Thesis Body */}
-      <article className="rounded border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-slatepanel p-5 sm:p-8">
+      <article
+        id="memo"
+        className="scroll-mt-28 rounded border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-slatepanel p-5 sm:p-8"
+      >
         <MarkdownRenderer content={thesis.content} />
       </article>
 
       {/* Key Risks & Kill-Switches */}
       {(fm.keyRisks.length > 0 || fm.killSwitches.length > 0) && (
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <section
+          id="risks"
+          className="scroll-mt-28 grid grid-cols-1 md:grid-cols-2 gap-5"
+        >
           <div className="rounded border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-slatepanel p-5">
             <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-2.5 mb-3">
               <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
@@ -111,7 +154,7 @@ export function StockMemoView({
             <div className="flex items-center gap-2 border-b border-rose-200 dark:border-rose-900/70 pb-2.5 mb-3">
               <ShieldAlert className="h-4 w-4 text-rose-700 dark:text-rose-400" />
               <h2 className="text-[11px] font-mono uppercase tracking-widest text-rose-800 dark:text-rose-300">
-                Thesis Kill-Switches (Exit Triggers)
+                Thesis-Invalidation Triggers (Kill-Switches)
               </h2>
             </div>
             <ul className="space-y-2 text-sm text-zinc-800 dark:text-zinc-200 list-disc pl-4">
@@ -124,7 +167,9 @@ export function StockMemoView({
       )}
 
       {/* Chronological Thesis Audit Log */}
-      <AuditLog entries={fm.auditLog} />
+      <div id="audit" className="scroll-mt-28">
+        <AuditLog entries={fm.auditLog} />
+      </div>
     </div>
   );
 }

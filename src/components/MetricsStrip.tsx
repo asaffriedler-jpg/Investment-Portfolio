@@ -62,12 +62,27 @@ export function MetricsStrip({ item }: { item: EnrichedThesis }) {
       ? Math.min(100, Math.max(0, ((currentPrice - low52) / (high52 - low52)) * 100))
       : null;
 
+  const formattedStamp = item.marketUpdatedAt
+    ? new Date(item.marketUpdatedAt).toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZoneName: "short",
+      })
+    : "Snapshot";
+
   return (
     <section className="rounded border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-slatepanel p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-2.5 mb-4">
-        <h2 className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-          Live Market Snapshot &amp; Position P/L
-        </h2>
+        <div>
+          <h2 className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+            Live Market Snapshot &amp; Underlying Equity P/L
+          </h2>
+          <p className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
+            Quote Timestamp: {formattedStamp} · Underlying equity basis (excludes option premiums / CDS carry)
+          </p>
+        </div>
         <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono">
           <span className="text-zinc-500 dark:text-zinc-400">
             Pitch Date: <strong className="text-ink dark:text-zinc-200">{fm.entryDate}</strong> · Ref:{" "}
@@ -80,7 +95,7 @@ export function MetricsStrip({ item }: { item: EnrichedThesis }) {
                 : "bg-rose-50 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300"
             }`}
           >
-            P/L Since Pitch: {formatPercent(sinceEntryPct)}
+            Underlying P/L: {formatPercent(sinceEntryPct)}
           </span>
         </div>
       </div>

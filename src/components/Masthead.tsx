@@ -5,9 +5,9 @@ import { ThemeToggle } from "./ThemeToggle";
 const NAV_LINKS = [
   { href: "/", label: "Overview" },
   { href: "/research", label: "Research & Coverage" },
-  { href: "/resources", label: "Resources" },
+  { href: "/resources", label: "Modeling Showcase" },
   { href: "/philosophy", label: "Philosophy" },
-  { href: "/about", label: "Bio & Credentials" },
+  { href: "/about", label: "Background" },
 ];
 
 export function Masthead({

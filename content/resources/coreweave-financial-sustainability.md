@@ -22,7 +22,9 @@ highlights:
     value: "540 Cells Reconciled"
 ---
 
-> **Resource Classification:** This document is a standalone **credit & quantitative financial modeling case study** (information cutoff: November 28, 2026). It is published as an analytical work sample under *Additional Resources* and is **not** an active long or short equity thesis in the portfolio ledger.
+> **Quantitative Modeling Showcase (Non-Position Work Sample):** This project (information cutoff: November 28, 2026) is an independent **5-year credit, liquidity, and capital-structure stress test**. It combines a **5-year financial forecast** (revenue, operating expenses, CapEx, debt maturities, and cash flow), **deterministic scenario and sensitivity analysis**, and a **50,000-path correlated Monte Carlo simulation** (`CoreWeave_Simulation.py`). It is **not** an active long or short position in the portfolio ledger.
+
+> **Distinguishing Model Assumptions from Actual Performance:** Historical figures (`FY 2024A – 9M 2026A`) come directly from CoreWeave's SEC Form 10-K and 10-Q filings. All `2027E–2031E` cash flows, financing volumes, and Monte Carlo breach frequencies are conditional outputs of specified analyst assumptions—not predictions of future market performance or formal probabilities of default.
 
 ---
 

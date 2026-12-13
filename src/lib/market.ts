@@ -34,6 +34,7 @@ export interface MarketDataStore {
 export interface EnrichedThesis {
   thesis: ThesisDocument;
   market: TickerMarketSnapshot | null;
+  marketUpdatedAt: string;
   isShort: boolean;
   currentPrice: number;
   impliedUpside: number | null;
@@ -41,6 +42,16 @@ export interface EnrichedThesis {
   bearDownside: number | null;
   sinceEntryPct: number | null;
   skewRatio: number | null;
+}
+
+export interface PortfolioSummary {
+  totalPositions: number;
+  flagshipCount: number;
+  automatedCount: number;
+  longCount: number;
+  shortCount: number;
+  meanPnl: number | null;
+  meanReturnToTarget: number | null;
 }
 
 export function getMarketData(): MarketDataStore {
@@ -74,7 +85,7 @@ export function enrichThesis(
   const bearTarget = thesis.frontmatter.bearTarget;
   const entryPrice = thesis.frontmatter.entryPrice;
 
-  // Direction-aware return calculations:
+  // Direction-adjusted underlying equity calculations:
   // Long: (Target - Current) / Current | P/L: (Current - Entry) / Entry
   // Short: (Current - Target) / Current | P/L: (Entry - Current) / Entry
   const impliedUpside =
@@ -107,7 +118,6 @@ export function enrichThesis(
 
   let skewRatio: number | null = null;
   if (isShort) {
-    // For shorts, Bear case price drop = favorable upside; Bull case rally = adverse risk
     const favorable = bearDownside;
     const adverse = bullUpside;
     if (favorable !== null && adverse !== null && adverse < 0) {
@@ -120,6 +130,7 @@ export function enrichThesis(
   return {
     thesis,
     market,
+    marketUpdatedAt: store.updatedAt,
     isShort,
     currentPrice,
     impliedUpside,
@@ -127,5 +138,39 @@ export function enrichThesis(
     bearDownside,
     sinceEntryPct,
     skewRatio,
+  };
+}
+
+export function computePortfolioSummary(items: EnrichedThesis[]): PortfolioSummary {
+  const flagshipCount = items.filter(
+    (item) => item.thesis.frontmatter.coverageType === "flagship"
+  ).length;
+  const shortCount = items.filter((item) => item.isShort).length;
+  const longCount = items.length - shortCount;
+
+  const validPnl = items
+    .map((item) => item.sinceEntryPct)
+    .filter((v): v is number => v !== null);
+  const meanPnl =
+    validPnl.length > 0
+      ? validPnl.reduce((acc, v) => acc + v, 0) / validPnl.length
+      : null;
+
+  const validUpsides = items
+    .map((item) => item.impliedUpside)
+    .filter((v): v is number => v !== null);
+  const meanReturnToTarget =
+    validUpsides.length > 0
+      ? validUpsides.reduce((acc, v) => acc + v, 0) / validUpsides.length
+      : null;
+
+  return {
+    totalPositions: items.length,
+    flagshipCount,
+    automatedCount: items.length - flagshipCount,
+    longCount,
+    shortCount,
+    meanPnl,
+    meanReturnToTarget,
   };
 }

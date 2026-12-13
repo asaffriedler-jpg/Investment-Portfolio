@@ -91,6 +91,18 @@ export default async function ResourceDetailPage({
         </section>
       )}
 
+      <div className="rounded border border-sky-300 dark:border-sky-900 bg-sky-50/50 dark:bg-sky-950/20 p-4 text-xs leading-relaxed text-zinc-800 dark:text-zinc-200">
+        <strong className="font-mono uppercase tracking-wider block mb-1">
+          Analytical Scope &amp; Model Limitations
+        </strong>
+        This showcase combines a 5-year deterministic financial forecast (revenue,
+        operating expenses, debt service, and cash flow), sensitivity matrices, and a
+        50,000-path Monte Carlo simulation. Monte Carlo breach frequencies measure
+        conditional stress under the stated assumptions—not predictive certainty or
+        formal probabilities of default—and are strictly separate from active portfolio
+        positions.
+      </div>
+
       <article className="rounded border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-slatepanel p-5 sm:p-8">
         <MarkdownRenderer content={resource.content} />
       </article>

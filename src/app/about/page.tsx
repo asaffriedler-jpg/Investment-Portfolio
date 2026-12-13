@@ -97,30 +97,6 @@ export default function AboutPage() {
         <MarkdownRenderer content={doc.content} />
       </article>
 
-      {links.resume && (
-        <section className="pt-4 border-t border-zinc-300 dark:border-zinc-800 space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
-              Curriculum Vitae / Resume (PDF)
-            </div>
-            <a
-              href={links.resume}
-              download="Asaf_Friedler_Resume.pdf"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:underline"
-            >
-              <FileText className="h-3.5 w-3.5" /> Download PDF
-            </a>
-          </div>
-          <div className="rounded border border-zinc-300 dark:border-zinc-800 overflow-hidden bg-white">
-            <iframe
-              src={links.resume}
-              title="Asaf Friedler Resume PDF"
-              className="w-full h-[780px]"
-            />
-          </div>
-        </section>
-      )}
-
       {resources.length > 0 && (
         <section className="pt-4 border-t border-zinc-300 dark:border-zinc-800 space-y-3">
           <div className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
@@ -148,6 +124,40 @@ export default function AboutPage() {
               </Link>
             ))}
           </div>
+        </section>
+      )}
+
+      {links.resume && (
+        <section className="pt-4 border-t border-zinc-300 dark:border-zinc-800 space-y-3">
+          <details className="rounded border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-slatepanel p-4">
+            <summary className="cursor-pointer flex flex-wrap items-center justify-between gap-3 text-xs font-mono uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+              <span>Supplemental Reference: Formal Curriculum Vitae (PDF)</span>
+              <span className="inline-flex items-center gap-3">
+                <a
+                  href={links.resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline"
+                >
+                  Open Full PDF
+                </a>
+                <a
+                  href={links.resume}
+                  download="Asaf_Friedler_Resume.pdf"
+                  className="inline-flex items-center gap-1 hover:underline"
+                >
+                  <FileText className="h-3.5 w-3.5" /> Download
+                </a>
+              </span>
+            </summary>
+            <div className="mt-4 rounded border border-zinc-200 dark:border-zinc-800 overflow-hidden bg-white">
+              <iframe
+                src={links.resume}
+                title="Asaf Friedler Resume PDF"
+                className="w-full h-[640px] sm:h-[780px]"
+              />
+            </div>
+          </details>
         </section>
       )}
     </div>
