@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T21:38:08Z",
+  "updatedAt": "2026-12-19T00:53:45Z",
   "source": "yfinance",
   "tickers": {
     "LRCX": {
@@ -12,7 +12,7 @@
       "marketCap": 246311518208,
       "peTrailing": 29.39,
       "peForward": 16.09,
-      "evToEbitda": 24.29,
+      "evToEbitda": 23.98,
       "fiftyTwoWeekHigh": 438.5,
       "fiftyTwoWeekLow": 166.08,
       "history1Y": [
@@ -240,7 +240,7 @@
       "marketCap": 2799862272,
       "peTrailing": null,
       "peForward": -30.19,
-      "evToEbitda": -6.09,
+      "evToEbitda": -7.03,
       "fiftyTwoWeekHigh": 15.28,
       "fiftyTwoWeekLow": 3.48,
       "history1Y": [
@@ -468,7 +468,7 @@
       "marketCap": 6084190208,
       "peTrailing": 27.63,
       "peForward": 17.2,
-      "evToEbitda": 18.94,
+      "evToEbitda": 19.09,
       "fiftyTwoWeekHigh": 328.0,
       "fiftyTwoWeekLow": 106.01,
       "history1Y": [
@@ -924,7 +924,7 @@
       "marketCap": 378177781760,
       "peTrailing": 20.56,
       "peForward": 11.1,
-      "evToEbitda": 13.5,
+      "evToEbitda": 13.54,
       "fiftyTwoWeekHigh": 250.25,
       "fiftyTwoWeekLow": 92.27,
       "history1Y": [
