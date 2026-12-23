@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-23T19:25:53Z",
+  "updatedAt": "2026-12-23T23:48:26Z",
   "source": "yfinance",
   "tickers": {
     "LRCX": {
       "ticker": "LRCX",
       "name": "Lam Research Corporation",
       "currency": "USD",
-      "price": 179.09,
+      "price": 181.28,
       "previousClose": 180.08,
-      "dayChangePct": -0.55,
-      "marketCap": 223701532672,
-      "peTrailing": 26.69,
-      "peForward": 14.62,
+      "dayChangePct": 0.67,
+      "marketCap": 226449702912,
+      "peTrailing": 27.02,
+      "peForward": 14.8,
       "evToEbitda": 21.87,
       "fiftyTwoWeekHigh": 438.5,
       "fiftyTwoWeekLow": 170.76,
@@ -226,7 +226,7 @@
         },
         {
           "date": "2026-12-21",
-          "close": 179.08
+          "close": 181.28
         }
       ]
     },
@@ -462,13 +462,13 @@
       "ticker": "POWL",
       "name": "Powell Industries, Inc.",
       "currency": "USD",
-      "price": 165.94,
+      "price": 169.16,
       "previousClose": 165.78,
-      "dayChangePct": 0.1,
-      "marketCap": 6049918976,
-      "peTrailing": 27.89,
-      "peForward": 17.1,
-      "evToEbitda": 18.95,
+      "dayChangePct": 2.04,
+      "marketCap": 6167315456,
+      "peTrailing": 28.43,
+      "peForward": 17.43,
+      "evToEbitda": 19.4,
       "fiftyTwoWeekHigh": 328.0,
       "fiftyTwoWeekLow": 106.01,
       "history1Y": [
@@ -682,7 +682,7 @@
         },
         {
           "date": "2026-12-21",
-          "close": 165.94
+          "close": 169.16
         }
       ]
     },
@@ -918,12 +918,12 @@
       "ticker": "ORCL",
       "name": "Oracle Corporation",
       "currency": "USD",
-      "price": 118.2,
+      "price": 117.82,
       "previousClose": 118.06,
-      "dayChangePct": 0.12,
-      "marketCap": 371082625024,
-      "peTrailing": 20.66,
-      "peForward": 10.88,
+      "dayChangePct": -0.2,
+      "marketCap": 369889640448,
+      "peTrailing": 20.6,
+      "peForward": 10.84,
       "evToEbitda": 13.35,
       "fiftyTwoWeekHigh": 250.25,
       "fiftyTwoWeekLow": 92.27,
@@ -1138,7 +1138,7 @@
         },
         {
           "date": "2026-12-21",
-          "close": 118.2
+          "close": 117.82
         }
       ]
     }
