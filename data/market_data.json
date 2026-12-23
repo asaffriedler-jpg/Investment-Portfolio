@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-22T19:46:54Z",
+  "updatedAt": "2026-12-23T00:06:17Z",
   "source": "yfinance",
   "tickers": {
     "LRCX": {
       "ticker": "LRCX",
       "name": "Lam Research Corporation",
       "currency": "USD",
-      "price": 179.92,
+      "price": 180.08,
       "previousClose": 191.13,
-      "dayChangePct": -5.87,
-      "marketCap": 224750829568,
-      "peTrailing": 26.81,
-      "peForward": 14.69,
-      "evToEbitda": 23.23,
+      "dayChangePct": -5.78,
+      "marketCap": 224950697984,
+      "peTrailing": 26.84,
+      "peForward": 14.7,
+      "evToEbitda": 21.87,
       "fiftyTwoWeekHigh": 438.5,
       "fiftyTwoWeekLow": 170.76,
       "history1Y": [
@@ -226,7 +226,7 @@
         },
         {
           "date": "2026-12-21",
-          "close": 179.92
+          "close": 180.08
         }
       ]
     },
@@ -234,13 +234,13 @@
       "ticker": "ONDS",
       "name": "Ondas Inc",
       "currency": "USD",
-      "price": 4.8,
+      "price": 4.71,
       "previousClose": 5.15,
-      "dayChangePct": -6.8,
-      "marketCap": 2871653888,
+      "dayChangePct": -8.54,
+      "marketCap": 2817810176,
       "peTrailing": null,
-      "peForward": -30.97,
-      "evToEbitda": -7.99,
+      "peForward": -30.39,
+      "evToEbitda": -7.09,
       "fiftyTwoWeekHigh": 15.28,
       "fiftyTwoWeekLow": 3.48,
       "history1Y": [
@@ -454,7 +454,7 @@
         },
         {
           "date": "2026-12-21",
-          "close": 4.8
+          "close": 4.71
         }
       ]
     },
@@ -462,13 +462,13 @@
       "ticker": "POWL",
       "name": "Powell Industries, Inc.",
       "currency": "USD",
-      "price": 165.37,
+      "price": 165.78,
       "previousClose": 168.35,
-      "dayChangePct": -1.77,
-      "marketCap": 6029137408,
-      "peTrailing": 27.38,
-      "peForward": 17.04,
-      "evToEbitda": 19.29,
+      "dayChangePct": -1.53,
+      "marketCap": 6044085248,
+      "peTrailing": 27.45,
+      "peForward": 17.08,
+      "evToEbitda": 18.95,
       "fiftyTwoWeekHigh": 328.0,
       "fiftyTwoWeekLow": 106.01,
       "history1Y": [
@@ -682,7 +682,7 @@
         },
         {
           "date": "2026-12-21",
-          "close": 165.37
+          "close": 165.78
         }
       ]
     },
@@ -918,12 +918,12 @@
       "ticker": "ORCL",
       "name": "Oracle Corporation",
       "currency": "USD",
-      "price": 117.49,
+      "price": 118.06,
       "previousClose": 120.98,
-      "dayChangePct": -2.88,
-      "marketCap": 368837951488,
-      "peTrailing": 20.05,
-      "peForward": 10.81,
+      "dayChangePct": -2.41,
+      "marketCap": 370643107840,
+      "peTrailing": 20.15,
+      "peForward": 10.86,
       "evToEbitda": 13.58,
       "fiftyTwoWeekHigh": 250.25,
       "fiftyTwoWeekLow": 92.27,
@@ -1138,7 +1138,7 @@
         },
         {
           "date": "2026-12-21",
-          "close": 117.49
+          "close": 118.06
         }
       ]
     }
