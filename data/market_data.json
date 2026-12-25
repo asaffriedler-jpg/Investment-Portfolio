@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T23:39:58Z",
+  "updatedAt": "2026-12-25T19:09:55Z",
   "source": "yfinance",
   "tickers": {
     "LRCX": {
@@ -11,7 +11,7 @@
       "dayChangePct": -1.23,
       "marketCap": 223664062464,
       "peTrailing": 26.68,
-      "peForward": 14.59,
+      "peForward": 14.62,
       "evToEbitda": 21.74,
       "fiftyTwoWeekHigh": 438.5,
       "fiftyTwoWeekLow": 170.76,
