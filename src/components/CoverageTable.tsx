@@ -187,6 +187,11 @@ export function CoverageTable({ items }: { items: EnrichedThesis[] }) {
                     >
                       {formatPercent(item.sinceEntryPct)}
                     </span>
+                    {fm.optionPayoff && (
+                      <div className="text-[10px] font-normal text-zinc-500 dark:text-zinc-400">
+                        Underlying Eq.
+                      </div>
+                    )}
                   </td>
 
                   <td className="py-3 px-3 text-right font-mono text-xs font-medium text-ink dark:text-zinc-100">

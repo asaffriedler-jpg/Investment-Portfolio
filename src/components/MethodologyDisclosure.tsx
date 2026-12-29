@@ -38,8 +38,8 @@ export function MethodologyDisclosure({
         <ul className="space-y-1.5 list-disc pl-4">
           <li>
             <strong>Equal-Weighted Portfolio:</strong> Headline averages assign equal
-            weight (`25.0%` each) across the {items.length} active positions rather than
-            capital-weighted sizing.
+            weight ({(100 / Math.max(1, items.length)).toFixed(1)}% each) across the{" "}
+            {items.length} active positions rather than capital-weighted sizing.
           </li>
           <li>
             <strong>Reference Prices vs. Execution:</strong> Performance is measured

@@ -9,6 +9,7 @@ valuation multiples, and 1-year weekly price history via yfinance, and writes
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from datetime import datetime, timezone
@@ -48,9 +49,10 @@ def _clean_int(value: Any) -> int | None:
     return int(num)
 
 
-def extract_tracked_tickers() -> list[str]:
+def extract_tracked_tickers(include_drafts: bool = False) -> list[str]:
     tickers: set[str] = set()
-    for folder in (THESES_DIR, DRAFTS_DIR):
+    folders = (THESES_DIR, DRAFTS_DIR) if include_drafts else (THESES_DIR,)
+    for folder in folders:
         if not folder.exists():
             continue
         for md_file in sorted(folder.glob("*.md")):
@@ -131,20 +133,30 @@ def fetch_ticker_snapshot(symbol: str) -> dict[str, Any]:
 
 
 def main() -> int:
-    tickers = extract_tracked_tickers()
+    parser = argparse.ArgumentParser(description="Fetch yfinance quotes for tracked theses.")
+    parser.add_argument(
+        "--include-drafts",
+        action="store_true",
+        help="Also fetch tickers staged in data/draft_pitches/*.md",
+    )
+    args = parser.parse_args()
+
+    tickers = extract_tracked_tickers(include_drafts=args.include_drafts)
     if not tickers:
         print("No tickers found in content/theses/*.md; nothing to update.")
         return 0
 
     existing = load_existing_store()
     existing_tickers = existing.get("tickers", {})
-    updated_tickers: dict[str, Any] = dict(existing_tickers)
+    # Prune tickers no longer published in content/theses/*.md
+    updated_tickers: dict[str, Any] = {}
 
     for symbol in tickers:
         try:
             snapshot = fetch_ticker_snapshot(symbol)
             if snapshot.get("price") is None and symbol in existing_tickers:
                 print(f"[WARN] Missing live price for {symbol}; retaining cached snapshot.")
+                updated_tickers[symbol] = existing_tickers[symbol]
                 continue
             updated_tickers[symbol] = snapshot
             print(f"[OK] {symbol}: price={snapshot.get('price')} ({snapshot.get('dayChangePct')}%)")
@@ -152,6 +164,7 @@ def main() -> int:
             print(f"[ERROR] Failed fetching {symbol}: {exc}")
             if symbol in existing_tickers:
                 print(f"        Retaining cached snapshot for {symbol}.")
+                updated_tickers[symbol] = existing_tickers[symbol]
 
     payload = {
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

@@ -16,8 +16,8 @@ bearTarget: 72.00
 bullCaseSummary: "Short Risk Case ($115.00 / +15.8% equity rally): Q2 FY27 (Dec 14) beats expectations and management trims FY27 CapEx without hurting OCI growth—equity risk strictly capped at the small Butterfly debit."
 baseCaseSummary: "Base Case ($78.00 / -21.4% equity decline; CDS 450–525 bps): $90B–$95B FY27 CapEx and negative FCF through 2H FY28 pressure BBB- / Baa2 ratings, driving $18/sh gross Butterfly payoff and wider credit spreads."
 bearCaseSummary: "Fallen-Angel Cliff ($72.00 / -27.5% equity decline; CDS 600+ bps): Downgrade to BB+ (junk) triggers forced IG bond-fund liquidation across $125B+ debt; Butterfly holds a +$10/sh floor below $70 while 5Y CDS captures convex credit gains."
-lastAuditDate: "2026-12-10"
-status: "Position Initiated"
+lastAuditDate: "2026-12-29"
+status: "Under Review — Post-Q2 Rally"
 summary: "Debt-funded AI infrastructure buildout ($125.3B debt, $90B–$95B FY27E CapEx, negative FCF until 2H FY28) leaves credit one notch above junk (BBB-) with 5Y CDS at 384.87 bps—hedged via a defined-risk $100/$80/$70 Bear Put Butterfly."
 keyRisks:
   - "Optically low forward P/E (~8.8x–11.2x): After falling ~45%–50% YTD to ~$99.28, a Dec 14 headline EPS beat could spark a sharp relief bounce—bounded above $100 by the Butterfly debit."
@@ -40,6 +40,10 @@ optionPayoff:
   basePrice: 78.00
   bullPrice: 115.00
 auditLog:
+  - date: "2026-12-29"
+    decision: "Review Flagged (Post-Q2 FY27 Rally)"
+    note: "Q2 FY27 (Dec 14) posted $22.09B rev (+38% YoY) & $2.04 adj. EPS alongside $31B quarterly CapEx and -$24.4B FCF ($638B RPO). 5Y CDS crossed >420 bps mid-month before easing to ~355–356.5 bps. Stock rallied above the $115 Bull Risk threshold ($115.82 on Dec 29), while the $100/$80/$70 Put Butterfly strictly capped equity loss at the small upfront debit. Pending manual thesis review."
+    author: "Asaf Friedler"
   - date: "2026-12-10"
     decision: "Position Initiated"
     note: "Initiated Flagship SHORT coverage at $99.28 via 6M Bear Put Broken-Wing Butterfly (+$100P / -2x $80P / +$70P), with optional 5Y CDS institutional overlay targeting BBB- fallen-angel credit repricing."
@@ -66,7 +70,8 @@ Downstream cloud infrastructure builders face a sharp duration mismatch: data ce
 | **August 8, 2026** | **`~215 bps`** | Surpasses 2008 GFC peak; bond market reprices AI debt accumulation |
 | **October 2026** | **`>288 bps`** | Post-Q1 FY27 print (`$28.5B` quarterly CapEx > `$19.3B` revenue; `-$5.4B` FCF) |
 | **November 2026** | **`350 – 370+ bps`** | Late-2026 Investor Day confirms positive FCF won't resume until **2H FY2028** |
-| **Early December 2026** | **`384.87 bps`** *(~388 intraday)* | Record wide; credit market pricing Oracle like a sub-IG borrower |
+| **Early December 2026** | **`384.87 bps`** *(~388 intraday)* | Record wide prior to Q2 print; credit market pricing Oracle like a sub-IG borrower |
+| **Mid-to-Late Dec 2026** | **`420+ bps` → `~356 bps`** | Spiked >420 bps around Q2 FY27 (`-$24.4B` FCF, `$31B` CapEx) before easing to ~355–356.5 bps by Dec 24 |
 
 ## Financial Analysis & Credit Profile
 
@@ -100,7 +105,7 @@ Rather than relying on headline forward P/E (`~8.8x–11.2x`), which ignores neg
 
 ## Catalysts
 
-1. **Q2 FY27 Earnings — Monday, December 14, 2026 (AMC):** Consensus expects **`$21.3B–$21.5B` revenue** (+32%–33% YoY) and **`~$1.89` adjusted EPS**. Markets will scrutinize FY27 CapEx drift (`$90B–$95B`), OCI margin conversion, and cash burn.
+1. **Q2 FY27 Earnings (Reported Dec 14, 2026) — Post-Print Diligence:** Oracle beat revenue (`$22.09B`, +38% YoY; OCI IaaS +146% to `$10.0B`) and non-GAAP EPS (`$2.04` vs. `$1.89` est.) while booking `$42B` in new cloud deals (`$638B` total RPO, down sequentially from `$664B` due to regulatory removals). However, **Q2 CapEx surged to `$31B` (`-$24.4B` FCF)** with FY27E CapEx reaffirmed at `$90B–$95B`. Because shares rallied above `$115`, the defined-risk Put Butterfly protected capital vs. a naked short; monitoring whether 2H FY27 FCF normalizes as guided (`-$5B`).
 2. **Rating Agency Reviews:** Moody's `Baa2 Negative` outlook resolution or S&P scrutiny if external capital needs breach the `$20B` FY27–30 guardrail.
 3. **Tenant & Power Delivery Slippage:** Any AI tenant funding slowdown or Tier 1/Tier 2 power delay creating a duration mismatch between fixed debt/lease payments and delayed OCI cash collections.
 

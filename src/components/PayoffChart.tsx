@@ -54,18 +54,23 @@ function evaluatePrice(price: number, config: OptionPayoffConfig): PayoffPoint {
   };
 }
 
-function computeChartData(config: OptionPayoffConfig) {
+function computeChartData(config: OptionPayoffConfig, currentPrice?: number) {
   const { entryPrice, bearPrice, basePrice, bullPrice } = config;
 
-  const minP =
+  let minP =
     config.strategyType === "collar"
       ? Math.max(1, Math.floor((Math.min(bearPrice, config.putStrike ?? bearPrice) * 0.82) / 5) * 5)
       : Math.max(1, Math.floor((Math.min(bearPrice, config.lowerPutStrike ?? 70) * 0.78) / 5) * 5);
 
-  const maxP =
+  let maxP =
     config.strategyType === "collar"
       ? Math.ceil((Math.max(bullPrice, config.callStrike ?? bullPrice) * 1.08) / 5) * 5
       : Math.ceil((Math.max(bullPrice, config.upperPutStrike ?? 100) * 1.1) / 5) * 5;
+
+  if (currentPrice !== undefined && Number.isFinite(currentPrice)) {
+    minP = Math.min(minP, Math.max(1, Math.floor((currentPrice * 0.94) / 5) * 5));
+    maxP = Math.max(maxP, Math.ceil((currentPrice * 1.06) / 5) * 5);
+  }
 
   // Uniform grid + exact kink & scenario prices so corners are razor-sharp
   const samplePrices = new Set<number>();
@@ -155,8 +160,8 @@ export function PayoffChart({
   currentPrice?: number;
 }) {
   const { points, minPrice, maxPrice, unit, rawMarkers } = useMemo(
-    () => computeChartData(config),
-    [config]
+    () => computeChartData(config, currentPrice),
+    [config, currentPrice]
   );
 
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
@@ -208,12 +213,11 @@ export function PayoffChart({
     const rowLastX = [-999, -999];
     return sorted.map((m) => {
       const x = toX(m.price);
+      const gap0 = x - rowLastX[0];
+      const gap1 = x - rowLastX[1];
       let row = 0;
-      if (x - rowLastX[0] < 86) {
-        row = 1;
-      }
-      if (row === 1 && x - rowLastX[1] < 86) {
-        row = 0;
+      if (gap0 < 88) {
+        row = gap1 >= gap0 ? 1 : 0;
       }
       rowLastX[row] = x;
       return { ...m, x, row };
@@ -258,6 +262,12 @@ export function PayoffChart({
             <span className="h-0.5 w-4 border-t-2 border-dashed border-zinc-500 inline-block" />
             {config.comparisonLabel}
           </span>
+          {currentPrice !== undefined && (
+            <span className="inline-flex items-center gap-1.5 text-sky-700 dark:text-sky-400 font-medium">
+              <span className="h-0.5 w-4 border-t-2 border-dotted border-sky-600 inline-block" />
+              Current: ${currentPrice.toFixed(2)}
+            </span>
+          )}
         </div>
       </div>
 
