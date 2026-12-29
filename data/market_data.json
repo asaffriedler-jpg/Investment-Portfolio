@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-29T17:15:32Z",
+  "updatedAt": "2026-12-29T20:35:26Z",
   "source": "yfinance",
   "tickers": {
     "LRCX": {
       "ticker": "LRCX",
       "name": "Lam Research Corporation",
       "currency": "USD",
-      "price": 181.84,
+      "price": 181.42,
       "previousClose": 185.93,
-      "dayChangePct": -2.2,
-      "marketCap": 227155492864,
-      "peTrailing": 28.15,
-      "peForward": 14.95,
+      "dayChangePct": -2.43,
+      "marketCap": 226624585728,
+      "peTrailing": 27.04,
+      "peForward": 14.81,
       "evToEbitda": 22.59,
       "fiftyTwoWeekHigh": 438.5,
       "fiftyTwoWeekLow": 170.76,
@@ -226,7 +226,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 181.85
+          "close": 181.42
         }
       ]
     },
@@ -234,12 +234,12 @@
       "ticker": "ONDS",
       "name": "Ondas Inc",
       "currency": "USD",
-      "price": 4.97,
+      "price": 4.99,
       "previousClose": 4.94,
-      "dayChangePct": 0.61,
-      "marketCap": 2974614272,
+      "dayChangePct": 1.01,
+      "marketCap": 2982332160,
       "peTrailing": null,
-      "peForward": -32.08,
+      "peForward": -32.16,
       "evToEbitda": -7.56,
       "fiftyTwoWeekHigh": 15.28,
       "fiftyTwoWeekLow": 3.48,
@@ -454,7 +454,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 4.97
+          "close": 4.99
         }
       ]
     },
@@ -462,12 +462,12 @@
       "ticker": "ORCL",
       "name": "Oracle Corporation",
       "currency": "USD",
-      "price": 115.82,
+      "price": 115.29,
       "previousClose": 117.71,
-      "dayChangePct": -1.61,
-      "marketCap": 363610767360,
-      "peTrailing": 19.76,
-      "peForward": 10.66,
+      "dayChangePct": -2.06,
+      "marketCap": 361946841088,
+      "peTrailing": 19.67,
+      "peForward": 10.61,
       "evToEbitda": 13.32,
       "fiftyTwoWeekHigh": 250.25,
       "fiftyTwoWeekLow": 92.27,
@@ -682,7 +682,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 115.82
+          "close": 115.29
         }
       ]
     },
@@ -690,12 +690,12 @@
       "ticker": "POWL",
       "name": "Powell Industries, Inc.",
       "currency": "USD",
-      "price": 162.57,
+      "price": 161.9,
       "previousClose": 166.14,
-      "dayChangePct": -2.15,
-      "marketCap": 5926955520,
-      "peTrailing": 26.92,
-      "peForward": 16.75,
+      "dayChangePct": -2.55,
+      "marketCap": 5902626304,
+      "peTrailing": 26.8,
+      "peForward": 16.68,
       "evToEbitda": 19.0,
       "fiftyTwoWeekHigh": 328.0,
       "fiftyTwoWeekLow": 106.01,
@@ -910,7 +910,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 162.57
+          "close": 161.9
         }
       ]
     }
