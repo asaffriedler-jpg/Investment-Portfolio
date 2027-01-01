@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T01:30:23Z",
+  "updatedAt": "2027-01-01T20:38:45Z",
   "source": "yfinance",
   "tickers": {
     "LRCX": {
@@ -11,7 +11,7 @@
       "dayChangePct": -2.02,
       "marketCap": 215219650560,
       "peTrailing": 25.68,
-      "peForward": 14.04,
+      "peForward": 14.06,
       "evToEbitda": 20.91,
       "fiftyTwoWeekHigh": 438.5,
       "fiftyTwoWeekLow": 170.61,
@@ -223,6 +223,10 @@
         {
           "date": "2026-12-24",
           "close": 175.84
+        },
+        {
+          "date": "2026-12-31",
+          "close": 172.29
         }
       ]
     },
@@ -447,6 +451,10 @@
         {
           "date": "2026-12-24",
           "close": 4.89
+        },
+        {
+          "date": "2026-12-31",
+          "close": 4.83
         }
       ]
     },
@@ -671,6 +679,10 @@
         {
           "date": "2026-12-24",
           "close": 113.42
+        },
+        {
+          "date": "2026-12-31",
+          "close": 111.04
         }
       ]
     },
@@ -895,6 +907,10 @@
         {
           "date": "2026-12-24",
           "close": 157.2
+        },
+        {
+          "date": "2026-12-31",
+          "close": 153.31
         }
       ]
     }
